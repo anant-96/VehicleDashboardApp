@@ -1,7 +1,5 @@
 package com.anantdesai.vehiclepractice.data
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import com.anantdesai.vehiclepractice.domain.DataError
 import com.anantdesai.vehiclepractice.domain.DataResult
 import com.anantdesai.vehiclepractice.domain.Vehicle
@@ -26,7 +24,6 @@ class VehicleRepositoryImpl(private val api: VehicleApi) : VehicleRepository {
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     override suspend fun getVehicleDetails(id: String): DataResult<VehicleDetails> = safeCall {
         val details = api.getVehicle(id).toDetails()
         if (details == null || details.vehicle.id != id) {

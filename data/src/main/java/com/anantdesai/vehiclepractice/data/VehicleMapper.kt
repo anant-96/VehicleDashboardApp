@@ -1,7 +1,5 @@
 package com.anantdesai.vehiclepractice.data
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import com.anantdesai.vehiclepractice.domain.Vehicle
 import com.anantdesai.vehiclepractice.domain.VehicleDetails
 import java.time.Instant
@@ -21,7 +19,6 @@ internal fun VehicleDto.toVehicle(): Vehicle? {
     )
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 internal fun VehicleDto.toDetails(): VehicleDetails? {
     val vehicle = toVehicle() ?: return null
     return VehicleDetails(
@@ -32,7 +29,6 @@ internal fun VehicleDto.toDetails(): VehicleDetails? {
     )
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 private fun parseInstant(value: String): Instant? =
     try {
         Instant.parse(value)
